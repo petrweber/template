@@ -1,0 +1,62 @@
+{% extends "shop/base.html" %}
+
+{% block title %}
+    {% if category %}{{ category.name }}{% else %}Products{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="flex flex-col md:flex-row gap-12">
+    <aside class="w-full md:w-1/4">
+        <h3 class="text-lg font-bold mb-6 uppercase tracking-wider text-gray-500">Categories</h3>
+        <ul class="space-y-4">
+            <li>
+                <a href="{% url 'shop:product_list' %}" class="{% if not category %}text-indigo-600 font-bold{% endif %} hover:text-indigo-600 transition-colors">
+                    All Products
+                </a>
+            </li>
+            {% for c in categories %}
+                <li>
+                    <a href="{{ c.get_absolute_url }}" class="{% if category.slug == c.slug %}text-indigo-600 font-bold{% endif %} hover:text-indigo-600 transition-colors">
+                        {{ c.name }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </aside>
+
+    <div class="w-full md:w-3/4">
+        <h1 class="text-3xl font-extrabold mb-8">
+            {% if category %}{{ category.name }}{% else %}Latest Arrivals{% endif %}
+        </h1>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for product in products %}
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center group-hover:opacity-90 transition">
+                        <span class="text-gray-400">Product Image</span>
+                    </div>
+                    
+                    <div class="p-6">
+                        <p class="text-xs text-indigo-500 font-semibold uppercase tracking-widest mb-1">{{ product.category }}</p>
+                        <h2 class="text-xl font-bold mb-2 group-hover:text-indigo-600 transition">
+                            <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+                        </h2>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-bold text-gray-900">${{ product.price }}</span>
+                            <button class="p-2 bg-gray-100 rounded-lg hover:bg-indigo-600 hover:text-white transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="Store front/Cart icon" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-span-full py-20 text-center bg-white rounded-2xl border-2 border-dashed border-gray-200">
+                    <p class="text-gray-500">No products available right now.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
